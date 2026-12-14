@@ -1,13 +1,15 @@
-import { parseConfigText } from "./parse.ts";
-import type { ValidationResult } from "./validate.ts";
+import type { ConfigError } from "./validate.ts";
 
 /** URL of config.yaml, relative to the base path the app is served from. */
 export const CONFIG_URL = `${import.meta.env.BASE_URL}config.yaml`;
 
-/** Fetches config.yaml, bypassing the browser cache, and validates it. */
-export async function loadConfig(
+export type FetchResult =
+  { ok: true; text: string } | { ok: false; error: ConfigError };
+
+/** Fetches the text of config.yaml, bypassing the browser cache. */
+export async function fetchConfigText(
   signal?: AbortSignal,
-): Promise<ValidationResult> {
+): Promise<FetchResult> {
   let response: Response;
   try {
     response = await fetch(CONFIG_URL, { cache: "no-store", signal });
@@ -20,9 +22,9 @@ export async function loadConfig(
     return failure(`Could not load config.yaml: HTTP ${response.status}`);
   }
 
-  return parseConfigText(await response.text());
+  return { ok: true, text: await response.text() };
 }
 
-function failure(message: string): ValidationResult {
-  return { success: false, errors: [{ path: "", message }] };
+function failure(message: string): FetchResult {
+  return { ok: false, error: { path: "", message } };
 }

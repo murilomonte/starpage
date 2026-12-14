@@ -1,30 +1,27 @@
 import { useEffect, useState } from "react";
-import { loadConfig } from "./load.ts";
-import type { Config } from "./schema.ts";
-import type { ConfigError } from "./validate.ts";
+import { readCachedConfig, writeCachedConfig } from "./cache.ts";
+import { fetchConfigText } from "./load.ts";
+import { initialState, settle, type ConfigState } from "./state.ts";
 
-export type ConfigState =
-  | { status: "loading" }
-  | { status: "ready"; config: Config }
-  | { status: "error"; errors: ConfigError[] };
-
-/** Loads config.yaml once, when the component mounts. */
+/**
+ * Renders the cached config right away and fetches config.yaml in the
+ * background when the component mounts. Valid configs are cached.
+ */
 export function useConfig(): ConfigState {
-  const [state, setState] = useState<ConfigState>({ status: "loading" });
+  const [state, setState] = useState(() => initialState(readCachedConfig()));
 
   useEffect(() => {
     const controller = new AbortController();
-    loadConfig(controller.signal).then(
-      (result) =>
-        setState(
-          result.success
-            ? { status: "ready", config: result.config }
-            : { status: "error", errors: result.errors },
-        ),
+    fetchConfigText(controller.signal).then(
+      (fetched) => setState((current) => settle(current, fetched)),
       () => {},
     );
     return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    if (state.status === "ready") writeCachedConfig(state.text);
+  }, [state]);
 
   return state;
 }
