@@ -4,6 +4,8 @@ import { configSchema, type Config } from "./schema.ts";
 export interface ConfigError {
   /** Location of the field, e.g. `shortcuts[2].url`. Empty for the root. */
   path: string;
+  /** Line in config.yaml, for YAML syntax errors. */
+  line?: number;
   message: string;
 }
 

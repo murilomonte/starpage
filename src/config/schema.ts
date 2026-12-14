@@ -77,6 +77,16 @@ const wallpaperFile = z.string().regex(/^[^/\\]+$/, {
   message: "Must be a file name inside public/wallpapers/, without folders",
 });
 
+function blurSchema(enabled: boolean, intensity: number) {
+  return z
+    .strictObject({
+      enabled: z.boolean().default(enabled),
+      /** Blur radius in pixels. */
+      intensity: z.number().min(0).max(64).default(intensity),
+    })
+    .prefault({});
+}
+
 const layoutSchema = z
   .partialRecord(z.enum(SLOTS), z.array(z.enum(WIDGETS)))
   .superRefine((layout, ctx) => {
@@ -120,9 +130,10 @@ const themeSchema = z.strictObject({
     .prefault({}),
   blur: z
     .strictObject({
-      enabled: z.boolean().default(true),
-      /** Blur radius in pixels. */
-      intensity: z.number().min(0).max(64).default(12),
+      /** Frosted glass effect behind widgets and dialogs. */
+      elements: blurSchema(true, 12),
+      /** Blur applied to the wallpaper itself. */
+      wallpaper: blurSchema(false, 8),
     })
     .prefault({}),
   font: z.string().min(1).default("system-ui"),

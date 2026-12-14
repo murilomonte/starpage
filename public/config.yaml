@@ -1,0 +1,96 @@
+# Starpage configuration
+#
+# Every field is optional: anything left out uses its default value.
+# This file is public, so never put passwords, tokens or other secrets here.
+
+# Browser tab title.
+title: Starpage
+
+# Language and region for dates and numbers. Leave it out to use the browser's.
+# locale: en-US
+
+# Where each widget goes. The screen is a 3x3 grid:
+#
+#   top-left      top-center      top-right
+#   middle-left   middle-center   middle-right
+#   bottom-left   bottom-center   bottom-right
+#
+# Widgets in the same position are stacked in the order listed.
+# Each widget can be placed in only one position.
+# Available widgets: clock, search, shortcuts.
+layout:
+  bottom-left: [clock, search]
+  middle-right: [shortcuts]
+
+theme:
+  wallpaper:
+    # File name inside public/wallpapers/. null means no wallpaper.
+    selected: null
+    # off: always the selected wallpaper
+    # interval: a new wallpaper from the folder every `interval` minutes
+    # visit: a new wallpaper from the folder on every visit
+    rotation: off
+    interval: 60
+
+  # auto follows the system setting. Options: auto, light, dark.
+  mode: auto
+
+  colors:
+    # Where the colors come from:
+    #   default: built-in color scheme, with the accent color below
+    #   wallpaper: generated from the wallpaper (Material You)
+    #   user: your own color scheme, defined in public/colors.yaml
+    source: default
+    accent: "#4a7c59"
+    # Only for source: wallpaper. Options: tonal-spot, vibrant, expressive,
+    # neutral, fidelity, content, monochrome, rainbow, fruit-salad.
+    variant: tonal-spot
+    # From -1 (less contrast) to 1 (more contrast).
+    contrast: 0
+
+  # Intensity is in pixels, from 0 to 64.
+  blur:
+    # Frosted glass effect behind widgets.
+    elements:
+      enabled: true
+      intensity: 12
+    # Blur on the wallpaper itself.
+    wallpaper:
+      enabled: false
+      intensity: 8
+
+  font: system-ui
+
+clock:
+  # HH: hours (00-23), hh: hours (01-12), mm: minutes, ss: seconds, a: AM/PM
+  format: "HH:mm"
+  showDate: true
+
+search:
+  # Key of the engine used by default.
+  default: ddg
+  placeholder: Search
+  # Type "@" followed by an engine key to pick another engine.
+  # {query} is replaced by the search terms.
+  engines:
+    - key: ddg
+      name: DuckDuckGo
+      url: https://duckduckgo.com/?q={query}
+    - key: g
+      name: Google
+      url: https://www.google.com/search?q={query}
+    - key: w
+      name: Wikipedia
+      url: https://en.wikipedia.org/w/index.php?search={query}
+
+# Only http:// and https:// links are allowed.
+# enabled: false hides a shortcut without deleting it.
+shortcuts:
+  - name: GitHub
+    url: https://github.com
+  - name: Wikipedia
+    url: https://www.wikipedia.org
+  - name: MDN
+    url: https://developer.mozilla.org
+  - name: YouTube
+    url: https://www.youtube.com

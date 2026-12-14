@@ -43,7 +43,10 @@ describe("defaults", () => {
         variant: "tonal-spot",
         contrast: 0,
       },
-      blur: { enabled: true, intensity: 12 },
+      blur: {
+        elements: { enabled: true, intensity: 12 },
+        wallpaper: { enabled: false, intensity: 8 },
+      },
       font: "system-ui",
     });
     expect(config.clock).toEqual({ format: "HH:mm", showDate: true });
@@ -60,8 +63,13 @@ describe("defaults", () => {
   });
 
   it("fills nested defaults when a section is partially written", () => {
-    const config = configOf({ theme: { blur: { intensity: 4 } } });
-    expect(config.theme.blur).toEqual({ enabled: true, intensity: 4 });
+    const config = configOf({
+      theme: { blur: { wallpaper: { intensity: 4 } } },
+    });
+    expect(config.theme.blur).toEqual({
+      elements: { enabled: true, intensity: 12 },
+      wallpaper: { enabled: false, intensity: 4 },
+    });
     expect(config.theme.mode).toBe("auto");
   });
 
@@ -90,7 +98,7 @@ describe("full example", () => {
         },
         mode: "dark",
         colors: { source: "wallpaper", variant: "vibrant", contrast: 0.5 },
-        blur: { enabled: false },
+        blur: { elements: { enabled: false }, wallpaper: { enabled: true } },
         font: "Inter",
       },
       clock: { format: "hh:mm a", showDate: false },
