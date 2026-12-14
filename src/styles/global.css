@@ -1,0 +1,104 @@
+:root {
+  --sp-background: #121214;
+  --sp-container: #1c1c1f;
+  --sp-container-high: #2a2a2e;
+  --sp-text: #e6e6e9;
+  --sp-text-muted: #a1a1aa;
+  --sp-accent: #4a7c59;
+  --sp-on-accent: #ffffff;
+  --sp-border: #3f3f46;
+  --sp-font: system-ui, sans-serif;
+  --sp-blur-elements: 12px;
+  --sp-blur-wallpaper: 0px;
+
+  --sp-radius: 16px;
+  --sp-radius-small: 10px;
+  --sp-gap: 12px;
+  --sp-page-padding: clamp(16px, 4vw, 48px);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--sp-background);
+  color: var(--sp-text);
+  font-family: var(--sp-font);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  filter: blur(var(--sp-blur-wallpaper));
+  transform: scale(var(--sp-wallpaper-scale, 1));
+}
+
+.surface {
+  background: color-mix(in srgb, var(--sp-container) 72%, transparent);
+  border-radius: var(--sp-radius);
+  backdrop-filter: blur(var(--sp-blur-elements));
+  -webkit-backdrop-filter: blur(var(--sp-blur-elements));
+}
+
+.config-errors {
+  max-width: 720px;
+  margin: var(--sp-page-padding) auto;
+  padding: 24px;
+  background: var(--sp-container);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+}
+
+.config-errors h1 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.config-errors ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.config-errors li + li {
+  margin-top: 6px;
+}
+
+.config-errors code {
+  padding: 2px 6px;
+  background: var(--sp-container-high);
+  border-radius: 6px;
+  color: var(--sp-text-muted);
+}

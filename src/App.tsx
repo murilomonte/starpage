@@ -1,14 +1,12 @@
 import { useEffect } from "react";
 import { ConfigErrors } from "./components/ConfigErrors.tsx";
+import { Wallpaper } from "./components/Wallpaper.tsx";
+import type { Config } from "./config/schema.ts";
 import { useConfig } from "./config/useConfig.ts";
+import { useTheme } from "./theme/useTheme.ts";
 
 export function App() {
   const state = useConfig();
-  const title = state.status === "ready" ? state.config.title : null;
-
-  useEffect(() => {
-    if (title !== null) document.title = title;
-  }, [title]);
 
   switch (state.status) {
     case "loading":
@@ -16,6 +14,21 @@ export function App() {
     case "error":
       return <ConfigErrors errors={state.errors} />;
     case "ready":
-      return <main>{state.config.title}</main>;
+      return <Home config={state.config} />;
   }
+}
+
+function Home({ config }: { config: Config }) {
+  useTheme(config.theme);
+
+  useEffect(() => {
+    document.title = config.title;
+  }, [config.title]);
+
+  return (
+    <>
+      <Wallpaper wallpaper={config.theme.wallpaper} />
+      <main />
+    </>
+  );
 }
