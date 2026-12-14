@@ -31,7 +31,7 @@ layout:
 theme:
   wallpaper:
     # File name inside public/wallpapers/. null means no wallpaper.
-    selected: null
+    selected: "nightsky.jpg"
     # off: always the selected wallpaper
     # interval: a new wallpaper from the folder every `interval` minutes
     # visit: a new wallpaper from the folder on every visit
@@ -47,7 +47,7 @@ theme:
     #   wallpaper: generated from the wallpaper (Material You)
     #   user: your own color scheme, defined in public/colors.yaml
     source: default
-    accent: "#4a7c59"
+    accent: "#485898"
     # Only for source: wallpaper. Options: tonal-spot, vibrant, expressive,
     # neutral, fidelity, content, monochrome, rainbow, fruit-salad.
     variant: tonal-spot
@@ -62,8 +62,8 @@ theme:
       intensity: 12
     # Blur on the wallpaper itself.
     wallpaper:
-      enabled: false
-      intensity: 8
+      enabled: true
+      intensity: 20
 
   font: system-ui
 
