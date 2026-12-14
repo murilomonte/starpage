@@ -3,6 +3,7 @@ import { ConfigErrors } from "./components/ConfigErrors.tsx";
 import { Wallpaper } from "./components/Wallpaper.tsx";
 import type { Config } from "./config/schema.ts";
 import { useConfig } from "./config/useConfig.ts";
+import { Grid } from "./layout/Grid.tsx";
 import { useTheme } from "./theme/useTheme.ts";
 
 export function App() {
@@ -28,7 +29,7 @@ function Home({ config }: { config: Config }) {
   return (
     <>
       <Wallpaper wallpaper={config.theme.wallpaper} />
-      <main />
+      <Grid config={config} />
     </>
   );
 }

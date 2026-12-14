@@ -20,7 +20,9 @@ function configOf(data: unknown) {
 describe("formatPath", () => {
   it("joins keys with dots and indexes with brackets", () => {
     expect(formatPath(["shortcuts", 2, "url"])).toBe("shortcuts[2].url");
-    expect(formatPath(["layout", "top-left", 0])).toBe("layout.top-left[0]");
+    expect(formatPath(["layout", "desktop", "top-left", 0])).toBe(
+      "layout.desktop.top-left[0]",
+    );
     expect(formatPath([])).toBe("");
   });
 });
@@ -31,8 +33,10 @@ describe("defaults", () => {
     expect(config.title).toBe("Starpage");
     expect(config.locale).toBeUndefined();
     expect(config.layout).toEqual({
-      "bottom-left": ["clock", "search"],
-      "middle-right": ["shortcuts"],
+      desktop: {
+        "bottom-left": ["clock", "search"],
+        "middle-right": ["shortcuts"],
+      },
     });
     expect(config.theme).toEqual({
       wallpaper: { selected: null, rotation: "off", interval: 60 },
@@ -87,8 +91,11 @@ describe("full example", () => {
       title: "Home",
       locale: "pt-BR",
       layout: {
-        "bottom-left": ["clock", "search"],
-        "middle-right": ["shortcuts"],
+        desktop: {
+          "bottom-left": ["clock", "search"],
+          "middle-right": ["shortcuts"],
+        },
+        mobile: ["search", "clock", "shortcuts"],
       },
       theme: {
         wallpaper: {
@@ -154,24 +161,48 @@ describe("errors", () => {
   );
 
   it("rejects unknown layout positions and widgets", () => {
-    expect(errorsOf({ layout: { "top-middle": ["clock"] } })[0]?.path).toBe(
-      "layout",
-    );
-    expect(errorsOf({ layout: { "top-left": ["weather"] } })[0]?.path).toBe(
-      "layout.top-left[0]",
-    );
+    expect(
+      errorsOf({ layout: { desktop: { "top-middle": ["clock"] } } })[0]?.path,
+    ).toBe("layout.desktop");
+    expect(
+      errorsOf({ layout: { desktop: { "top-left": ["weather"] } } })[0]?.path,
+    ).toBe("layout.desktop.top-left[0]");
   });
 
   it("rejects a widget placed in more than one position", () => {
     const errors = errorsOf({
-      layout: { "top-left": ["clock"], "bottom-left": ["search", "clock"] },
+      layout: {
+        desktop: { "top-left": ["clock"], "bottom-left": ["search", "clock"] },
+      },
     });
     expect(errors).toEqual([
       {
-        path: "layout.bottom-left[1]",
+        path: "layout.desktop.bottom-left[1]",
         message: 'Widget "clock" is already placed in "top-left"',
       },
     ]);
+  });
+
+  it("rejects mobile widgets missing from the desktop layout", () => {
+    const errors = errorsOf({
+      layout: { desktop: { "top-left": ["clock"] }, mobile: ["search"] },
+    });
+    expect(errors).toEqual([
+      {
+        path: "layout.mobile[0]",
+        message: 'Widget "search" is not placed in layout.desktop',
+      },
+    ]);
+  });
+
+  it("rejects repeated mobile widgets", () => {
+    const errors = errorsOf({
+      layout: {
+        desktop: { "top-left": ["clock"] },
+        mobile: ["clock", "clock"],
+      },
+    });
+    expect(errors[0]?.path).toBe("layout.mobile[1]");
   });
 
   it("requires the {query} placeholder in search URLs", () => {

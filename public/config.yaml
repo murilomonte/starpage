@@ -9,18 +9,24 @@ title: Starpage
 # Language and region for dates and numbers. Leave it out to use the browser's.
 # locale: en-US
 
-# Where each widget goes. The screen is a 3x3 grid:
-#
-#   top-left      top-center      top-right
-#   middle-left   middle-center   middle-right
-#   bottom-left   bottom-center   bottom-right
-#
-# Widgets in the same position are stacked in the order listed.
-# Each widget can be placed in only one position.
-# Available widgets: clock, search, shortcuts.
+# Where each widget goes. Available widgets: clock, search, shortcuts.
 layout:
-  bottom-left: [clock, search]
-  middle-right: [shortcuts]
+  # On larger screens, the page is a 3x3 grid:
+  #
+  #   top-left      top-center      top-right
+  #   middle-left   middle-center   middle-right
+  #   bottom-left   bottom-center   bottom-right
+  #
+  # Widgets in the same position are stacked in the order listed.
+  # Each widget can be placed in only one position.
+  desktop:
+    bottom-left: [clock, search]
+    middle-right: [shortcuts]
+
+  # On small screens, the widgets are shown in a single column. This sets
+  # their order; widgets left out follow in reading order of the desktop
+  # layout. Leave it out to use the reading order for every widget.
+  mobile: [clock, search, shortcuts]
 
 theme:
   wallpaper:

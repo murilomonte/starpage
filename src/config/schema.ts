@@ -87,7 +87,7 @@ function blurSchema(enabled: boolean, intensity: number) {
     .prefault({});
 }
 
-const layoutSchema = z
+const desktopLayoutSchema = z
   .partialRecord(z.enum(SLOTS), z.array(z.enum(WIDGETS)))
   .superRefine((layout, ctx) => {
     const seen = new Map<WidgetName, Slot>();
@@ -105,6 +105,40 @@ const layoutSchema = z
         }
       });
     }
+  });
+
+const layoutSchema = z
+  .strictObject({
+    /** Widgets in each slot of the 3x3 grid. */
+    desktop: desktopLayoutSchema.default({
+      "bottom-left": ["clock", "search"],
+      "middle-right": ["shortcuts"],
+    }),
+    /**
+     * Order of the widgets in the single column used on small screens.
+     * Widgets left out follow in reading order of the desktop layout.
+     */
+    mobile: z.array(z.enum(WIDGETS)).optional(),
+  })
+  .superRefine((layout, ctx) => {
+    const placed = new Set(Object.values(layout.desktop).flat());
+    const seen = new Set<WidgetName>();
+    layout.mobile?.forEach((widget, index) => {
+      if (!placed.has(widget)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["mobile", index],
+          message: `Widget "${widget}" is not placed in layout.desktop`,
+        });
+      } else if (seen.has(widget)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["mobile", index],
+          message: `Widget "${widget}" is listed more than once`,
+        });
+      }
+      seen.add(widget);
+    });
   });
 
 const themeSchema = z.strictObject({
@@ -206,10 +240,7 @@ export const configSchema = z.strictObject({
   title: z.string().default("Starpage"),
   /** Locale for dates and numbers. When omitted, the browser's is used. */
   locale: locale.optional(),
-  layout: layoutSchema.default({
-    "bottom-left": ["clock", "search"],
-    "middle-right": ["shortcuts"],
-  }),
+  layout: layoutSchema.prefault({}),
   theme: themeSchema.prefault({}),
   clock: clockSchema.prefault({}),
   search: searchSchema.prefault({}),
