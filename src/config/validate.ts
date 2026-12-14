@@ -4,7 +4,7 @@ import { configSchema, type Config } from "./schema.ts";
 export interface ConfigError {
   /** Location of the field, e.g. `shortcuts[2].url`. Empty for the root. */
   path: string;
-  /** Line in config.yaml, for YAML syntax errors. */
+  /** Line in config.yaml, when it can be found. */
   line?: number;
   message: string;
 }
@@ -21,20 +21,33 @@ export function formatPath(path: readonly PropertyKey[]): string {
   }, "");
 }
 
-function toConfigErrors(error: z.ZodError): ConfigError[] {
-  return error.issues.map((issue) => ({
-    path: formatPath(issue.path),
-    message: issue.message,
-  }));
+/** Finds the line in config.yaml of the field at `path`, if known. */
+export type LineLocator = (path: readonly PropertyKey[]) => number | undefined;
+
+function toConfigErrors(
+  error: z.ZodError,
+  locate?: LineLocator,
+): ConfigError[] {
+  return error.issues.map((issue) => {
+    const line = locate?.(issue.path);
+    return {
+      path: formatPath(issue.path),
+      ...(line === undefined ? {} : { line }),
+      message: issue.message,
+    };
+  });
 }
 
 /**
  * Validates data already parsed from YAML. An empty file (`null`) is treated
  * as an empty config, so every default applies.
  */
-export function validateConfig(data: unknown): ValidationResult {
+export function validateConfig(
+  data: unknown,
+  locate?: LineLocator,
+): ValidationResult {
   const result = configSchema.safeParse(data ?? {});
   return result.success
     ? { success: true, config: result.data }
-    : { success: false, errors: toConfigErrors(result.error) };
+    : { success: false, errors: toConfigErrors(result.error, locate) };
 }

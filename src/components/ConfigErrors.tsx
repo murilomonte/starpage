@@ -21,6 +21,6 @@ export function ConfigErrors({ errors }: ConfigErrorsProps) {
 }
 
 function location(error: ConfigError): string {
-  if (error.line !== undefined) return `line ${error.line}`;
-  return error.path;
+  const line = error.line === undefined ? "" : `line ${error.line}`;
+  return [line, error.path].filter(Boolean).join(" · ");
 }

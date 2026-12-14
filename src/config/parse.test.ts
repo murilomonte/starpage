@@ -41,6 +41,18 @@ describe("parseConfigText", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.errors[0]?.path).toBe("shortcuts[0].url");
+      expect(result.errors[0]?.line).toBe(3);
+    }
+  });
+
+  it("points missing fields to their closest parent", () => {
+    const result = parseConfigText(
+      "title: Home\nshortcuts:\n  - url: https://a.b\n",
+    );
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.errors[0]?.path).toBe("shortcuts[0].name");
+      expect(result.errors[0]?.line).toBe(3);
     }
   });
 });

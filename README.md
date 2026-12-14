@@ -15,7 +15,7 @@ Starpage is fully static: it is built with Vite and React and can be hosted anyw
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 22.18 or newer.
 
 1. Create your own copy: on GitHub, use **Use this template** (or fork or clone the repository).
 2. Install the dependencies and start the development server:
@@ -92,7 +92,7 @@ Starpage ships with [Lucide](https://lucide.dev) icons. To use your own, set `th
 npm run build
 ```
 
-The site is written to `dist/`. If it will be served from a subpath, such as `https://user.github.io/starpage/`, set the base path when building:
+The build validates `public/config.yaml` first and stops if it has errors. The site is written to `dist/`. If it will be served from a subpath, such as `https://user.github.io/starpage/`, set the base path when building:
 
 ```sh
 STARPAGE_BASE=/starpage/ npm run build
@@ -100,15 +100,16 @@ STARPAGE_BASE=/starpage/ npm run build
 
 ## Scripts
 
-| Command                | Description                                |
-| ---------------------- | ------------------------------------------ |
-| `npm run dev`          | Start the development server               |
-| `npm run build`        | Type-check and build the site into `dist/` |
-| `npm run preview`      | Serve the built site locally               |
-| `npm test`             | Run the tests                              |
-| `npm run typecheck`    | Type-check the project                     |
-| `npm run format`       | Format the code with Prettier              |
-| `npm run format:check` | Check the formatting                       |
+| Command                | Description                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| `npm run dev`          | Start the development server                                    |
+| `npm run build`        | Validate the config, type-check and build the site into `dist/` |
+| `npm run preview`      | Serve the built site locally                                    |
+| `npm run validate`     | Check `public/config.yaml` for errors                           |
+| `npm test`             | Run the tests                                                   |
+| `npm run typecheck`    | Type-check the project                                          |
+| `npm run format`       | Format the code with Prettier                                   |
+| `npm run format:check` | Check the formatting                                            |
 
 ## License
 
