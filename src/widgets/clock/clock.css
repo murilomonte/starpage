@@ -1,0 +1,20 @@
+.clock {
+  color: var(--sp-text);
+  text-shadow: 0 1px 12px
+    color-mix(in srgb, var(--sp-background) 45%, transparent);
+}
+
+.clock-time {
+  display: block;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.clock-date {
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+}

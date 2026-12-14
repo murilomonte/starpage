@@ -247,6 +247,12 @@ describe("errors", () => {
     expect(errors[0]?.path).toBe("theme.wallpaper.selected");
   });
 
+  it("rejects unsupported clock format tokens", () => {
+    expect(errorsOf({ clock: { format: "HH:MM" } })[0]?.path).toBe(
+      "clock.format",
+    );
+  });
+
   it("rejects invalid colors, locales and ranges", () => {
     expect(errorsOf({ theme: { colors: { accent: "green" } } })[0]?.path).toBe(
       "theme.colors.accent",

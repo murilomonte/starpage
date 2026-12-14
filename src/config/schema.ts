@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidTimeFormat } from "../widgets/clock/format.ts";
 
 /** The 9 positions of the home screen grid, in reading order. */
 export const SLOTS = [
@@ -174,7 +175,14 @@ const themeSchema = z.strictObject({
 });
 
 const clockSchema = z.strictObject({
-  format: z.string().min(1).default("HH:mm"),
+  /** Time format using the tokens HH, H, hh, h, mm, ss and a. */
+  format: z
+    .string()
+    .min(1)
+    .refine(isValidTimeFormat, {
+      message: "Use only HH, H, hh, h, mm, ss and a, plus separators",
+    })
+    .default("HH:mm"),
   showDate: z.boolean().default(true),
 });
 
