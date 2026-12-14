@@ -1,0 +1,54 @@
+.shortcuts {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  max-width: 100%;
+}
+
+.shortcuts[data-orientation="vertical"] {
+  flex-direction: column;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.shortcuts[data-orientation="horizontal"] {
+  flex-direction: row;
+  overflow-x: auto;
+}
+
+.mobile-column .shortcuts {
+  align-self: flex-start;
+  margin: 0 auto;
+}
+
+.shortcut {
+  flex: none;
+  display: block;
+  padding: 4px;
+  border-radius: var(--sp-radius-small);
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.shortcut:hover,
+.shortcut:focus-visible {
+  background: var(--sp-container-high);
+}
+
+.shortcut:focus-visible {
+  outline: 2px solid var(--sp-accent);
+  outline-offset: 0;
+}
+
+.shortcut-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--sp-accent);
+  color: var(--sp-on-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

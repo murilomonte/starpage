@@ -42,11 +42,6 @@
   text-align: right;
 }
 
-.widget-placeholder {
-  padding: 16px 20px;
-  color: var(--sp-text-muted);
-}
-
 .mobile-column {
   display: flex;
   flex-direction: column;
