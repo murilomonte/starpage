@@ -66,6 +66,14 @@ a {
   transform: scale(var(--sp-wallpaper-scale, 1));
 }
 
+.icon {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+}
+
 .surface {
   background: color-mix(in srgb, var(--sp-container) 72%, transparent);
   border-radius: var(--sp-radius);

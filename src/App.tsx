@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ConfigErrors } from "./components/ConfigErrors.tsx";
+import { IconThemeContext } from "./components/Icon.tsx";
 import { Wallpaper } from "./components/Wallpaper.tsx";
 import type { Config } from "./config/schema.ts";
 import { useConfig } from "./config/useConfig.ts";
@@ -27,9 +28,9 @@ function Home({ config }: { config: Config }) {
   }, [config.title]);
 
   return (
-    <>
+    <IconThemeContext value={config.theme.icons}>
       <Wallpaper wallpaper={config.theme.wallpaper} />
       <Grid config={config} />
-    </>
+    </IconThemeContext>
   );
 }

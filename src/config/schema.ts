@@ -172,6 +172,11 @@ const themeSchema = z.strictObject({
     })
     .prefault({}),
   font: z.string().min(1).default("system-ui"),
+  /**
+   * `default` uses the built-in icons; `user` uses the SVG files in
+   * public/icons/, falling back to the built-in icon for missing files.
+   */
+  icons: z.enum(["default", "user"]).default("default"),
 });
 
 const clockSchema = z.strictObject({

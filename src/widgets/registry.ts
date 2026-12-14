@@ -1,6 +1,7 @@
 import type { WidgetName } from "../config/schema.ts";
 import { Clock } from "./clock/Clock.tsx";
 import { placeholder } from "./Placeholder.tsx";
+import { Search } from "./search/Search.tsx";
 import type { WidgetComponent } from "./types.ts";
 
 /**
@@ -9,6 +10,6 @@ import type { WidgetComponent } from "./types.ts";
  */
 export const WIDGET_REGISTRY: Record<WidgetName, WidgetComponent> = {
   clock: Clock,
-  search: placeholder("search"),
+  search: Search,
   shortcuts: placeholder("shortcuts"),
 };

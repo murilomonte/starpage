@@ -52,6 +52,7 @@ describe("defaults", () => {
         wallpaper: { enabled: false, intensity: 8 },
       },
       font: "system-ui",
+      icons: "default",
     });
     expect(config.clock).toEqual({ format: "HH:mm", showDate: true });
     expect(config.search.default).toBe("ddg");

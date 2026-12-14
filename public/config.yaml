@@ -67,6 +67,11 @@ theme:
 
   font: system-ui
 
+  # default: built-in icons
+  # user: SVG files in public/icons/ (e.g. public/icons/search.svg); icons
+  #   missing from that folder keep the built-in version
+  icons: default
+
 clock:
   # HH: hours (00-23), hh: hours (01-12), mm: minutes, ss: seconds, a: AM/PM
   format: "HH:mm"
