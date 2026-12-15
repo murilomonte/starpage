@@ -20,12 +20,21 @@ export type ColorScheme = Record<ColorRole, string>;
 export type Mode = "light" | "dark";
 
 /**
- * The color scheme for the theme in the config. Every source is generated
- * from the accent color until the wallpaper and user sources exist.
+ * The color scheme for the theme in the config. With `source: wallpaper`,
+ * it is generated from `wallpaperSource`, the source color of the selected
+ * wallpaper; without one, from the accent color, like `source: default`.
  */
-export function resolveScheme(theme: Config["theme"], mode: Mode): ColorScheme {
-  const { accent, variant, contrast } = theme.colors;
-  return materialScheme(accent, mode, { variant, contrast });
+export function resolveScheme(
+  theme: Config["theme"],
+  mode: Mode,
+  wallpaperSource?: string,
+): ColorScheme {
+  const { source, accent, variant, contrast } = theme.colors;
+  const color =
+    source === "wallpaper" && wallpaperSource !== undefined
+      ? wallpaperSource
+      : accent;
+  return materialScheme(color, mode, { variant, contrast });
 }
 
 /** CSS custom properties for a scheme, e.g. `--sp-container-high`. */

@@ -1,4 +1,5 @@
 import type { Config } from "../config/schema.ts";
+import { wallpaperUrl } from "../theme/wallpapers.ts";
 
 interface WallpaperProps {
   wallpaper: Config["theme"]["wallpaper"];
@@ -8,7 +9,7 @@ interface WallpaperProps {
 export function Wallpaper({ wallpaper }: WallpaperProps) {
   if (wallpaper.selected === null) return null;
 
-  const url = `${import.meta.env.BASE_URL}wallpapers/${encodeURIComponent(wallpaper.selected)}`;
+  const url = wallpaperUrl(wallpaper.selected);
 
   return (
     <div

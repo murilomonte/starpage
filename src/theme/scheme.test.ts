@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { configSchema } from "../config/schema.ts";
+import { materialScheme } from "./material.ts";
 import {
   COLOR_ROLES,
   cssVariableName,
@@ -15,6 +16,32 @@ describe("resolveScheme", () => {
     for (const role of COLOR_ROLES) {
       expect(scheme[role]).toMatch(/^#[0-9a-f]{6}$/);
     }
+  });
+});
+
+describe("resolveScheme sources", () => {
+  const wallpaperSource = "#e53935";
+
+  function themeWith(source: "default" | "wallpaper") {
+    return { ...theme, colors: { ...theme.colors, source } };
+  }
+
+  it("uses the wallpaper source color with source: wallpaper", () => {
+    expect(
+      resolveScheme(themeWith("wallpaper"), "dark", wallpaperSource),
+    ).toEqual(materialScheme(wallpaperSource, "dark", theme.colors));
+  });
+
+  it("falls back to the accent color without a wallpaper", () => {
+    expect(resolveScheme(themeWith("wallpaper"), "dark")).toEqual(
+      resolveScheme(themeWith("default"), "dark"),
+    );
+  });
+
+  it("ignores the wallpaper with source: default", () => {
+    expect(
+      resolveScheme(themeWith("default"), "dark", wallpaperSource),
+    ).toEqual(materialScheme(theme.colors.accent, "dark", theme.colors));
   });
 });
 
