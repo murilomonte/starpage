@@ -6,7 +6,7 @@ import type { Config } from "../config/schema.ts";
  * Icons available to the app. Defaults live in src/assets/icons/; with the
  * `user` icon theme, a file with the same name in public/icons/ is used instead.
  */
-export type IconName = "search";
+export type IconName = "search" | "x";
 
 export type IconTheme = Config["theme"]["icons"];
 

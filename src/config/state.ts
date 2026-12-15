@@ -5,7 +5,13 @@ import type { ConfigError } from "./validate.ts";
 
 export type ConfigState =
   | { status: "loading" }
-  | { status: "ready"; config: Config; text: string }
+  | {
+      status: "ready";
+      config: Config;
+      text: string;
+      /** Problems of a newer config.yaml that was rejected in favor of this one. */
+      warnings?: ConfigError[];
+    }
   | { status: "error"; errors: ConfigError[] };
 
 /**
@@ -21,24 +27,28 @@ export function initialState(cachedText: string | undefined): ConfigState {
 }
 
 /**
- * Applies the fetched config.yaml. A valid config replaces the current one;
- * an invalid one or a failed request keeps a config already on screen.
+ * Applies the fetched config.yaml. A valid config replaces the current one.
+ * An invalid one keeps a config already on screen and reports its errors as
+ * warnings; a failed request keeps it silently.
  */
 export function settle(
   current: ConfigState,
   fetched: FetchResult,
 ): ConfigState {
-  if (!fetched.ok) return keepOrFail(current, [fetched.error]);
+  if (!fetched.ok) {
+    return current.status === "ready"
+      ? current
+      : { status: "error", errors: [fetched.error] };
+  }
   if (current.status === "ready" && current.text === fetched.text) {
     return current;
   }
 
   const result = parseConfigText(fetched.text);
-  return result.success
-    ? { status: "ready", config: result.config, text: fetched.text }
-    : keepOrFail(current, result.errors);
-}
-
-function keepOrFail(current: ConfigState, errors: ConfigError[]): ConfigState {
-  return current.status === "ready" ? current : { status: "error", errors };
+  if (result.success) {
+    return { status: "ready", config: result.config, text: fetched.text };
+  }
+  return current.status === "ready"
+    ? { ...current, warnings: result.errors }
+    : { status: "error", errors: result.errors };
 }

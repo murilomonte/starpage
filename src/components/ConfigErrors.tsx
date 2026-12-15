@@ -9,14 +9,21 @@ export function ConfigErrors({ errors }: ConfigErrorsProps) {
   return (
     <section className="config-errors" role="alert">
       <h1>config.yaml has problems</h1>
-      <ul>
-        {errors.map((error, index) => (
-          <li key={index}>
-            {location(error) && <code>{location(error)}</code>} {error.message}
-          </li>
-        ))}
-      </ul>
+      <ErrorList errors={errors} />
     </section>
+  );
+}
+
+/** Each problem with its line and field path, when known. */
+export function ErrorList({ errors }: ConfigErrorsProps) {
+  return (
+    <ul className="error-list">
+      {errors.map((error, index) => (
+        <li key={index}>
+          {location(error) && <code>{location(error)}</code>} {error.message}
+        </li>
+      ))}
+    </ul>
   );
 }
 

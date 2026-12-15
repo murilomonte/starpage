@@ -46,11 +46,21 @@ describe("settle", () => {
     expect(settle(cached, fetched(valid))).toBe(cached);
   });
 
-  it("keeps the cached config when the new one is invalid", () => {
-    expect(settle(cached, fetched(invalid))).toBe(cached);
+  it("keeps the cached config and warns when the new one is invalid", () => {
+    const next = settle(cached, fetched(invalid));
+    expect(title(next)).toBe("Cached");
+    expect(next).toMatchObject({
+      text: valid,
+      warnings: [{ path: "shortcuts[0].url" }],
+    });
   });
 
-  it("keeps the cached config when the request fails", () => {
+  it("drops the warnings once a valid config arrives", () => {
+    const warned = settle(cached, fetched(invalid));
+    expect(settle(warned, fetched(newer))).not.toHaveProperty("warnings");
+  });
+
+  it("keeps the cached config without warning when the request fails", () => {
     expect(settle(cached, networkError)).toBe(cached);
   });
 

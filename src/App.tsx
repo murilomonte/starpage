@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { ConfigErrors } from "./components/ConfigErrors.tsx";
+import { ConfigWarning } from "./components/ConfigWarning.tsx";
 import { IconThemeContext } from "./components/Icon.tsx";
 import { Wallpaper } from "./components/Wallpaper.tsx";
 import type { Config } from "./config/schema.ts";
 import { useConfig } from "./config/useConfig.ts";
+import type { ConfigError } from "./config/validate.ts";
 import { Grid } from "./layout/Grid.tsx";
 import { useTheme } from "./theme/useTheme.ts";
 
@@ -16,11 +18,16 @@ export function App() {
     case "error":
       return <ConfigErrors errors={state.errors} />;
     case "ready":
-      return <Home config={state.config} />;
+      return <Home config={state.config} warnings={state.warnings} />;
   }
 }
 
-function Home({ config }: { config: Config }) {
+interface HomeProps {
+  config: Config;
+  warnings?: ConfigError[];
+}
+
+function Home({ config, warnings }: HomeProps) {
   useTheme(config.theme);
 
   useEffect(() => {
@@ -31,6 +38,7 @@ function Home({ config }: { config: Config }) {
     <IconThemeContext value={config.theme.icons}>
       <Wallpaper wallpaper={config.theme.wallpaper} />
       <Grid config={config} />
+      {warnings && <ConfigWarning errors={warnings} />}
     </IconThemeContext>
   );
 }
