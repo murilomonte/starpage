@@ -34,6 +34,8 @@ export const THEME_VARIANTS = [
   "fruit-salad",
 ] as const;
 
+export type ThemeVariant = (typeof THEME_VARIANTS)[number];
+
 function isHttpUrl(value: string): boolean {
   try {
     const { protocol } = new URL(value);
@@ -158,7 +160,7 @@ const themeSchema = z.strictObject({
       source: z.enum(["wallpaper", "user", "default"]).default("default"),
       /** Used with `source: default`. */
       accent: hexColor.default("#4a7c59"),
-      /** Used with `source: wallpaper`. */
+      /** Used with `source: default` and `source: wallpaper`. */
       variant: z.enum(THEME_VARIANTS).default("tonal-spot"),
       contrast: z.number().min(-1).max(1).default(0),
     })

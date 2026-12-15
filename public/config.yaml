@@ -43,13 +43,14 @@ theme:
 
   colors:
     # Where the colors come from:
-    #   default: built-in color scheme, with the accent color below
+    #   default: generated from the accent color below (Material You)
     #   wallpaper: generated from the wallpaper (Material You)
     #   user: your own color scheme, defined in public/colors.yaml
     source: default
     accent: "#485898"
-    # Only for source: wallpaper. Options: tonal-spot, vibrant, expressive,
-    # neutral, fidelity, content, monochrome, rainbow, fruit-salad.
+    # Style of the generated colors, for source: default and wallpaper.
+    # Options: tonal-spot, vibrant, expressive, neutral, fidelity, content,
+    # monochrome, rainbow, fruit-salad.
     variant: tonal-spot
     # From -1 (less contrast) to 1 (more contrast).
     contrast: 0

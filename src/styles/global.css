@@ -1,12 +1,12 @@
 :root {
-  --sp-background: #121214;
-  --sp-container: #1c1c1f;
-  --sp-container-high: #2a2a2e;
-  --sp-text: #e6e6e9;
-  --sp-text-muted: #a1a1aa;
-  --sp-accent: #4a7c59;
-  --sp-on-accent: #ffffff;
-  --sp-border: #3f3f46;
+  --sp-background: #101510;
+  --sp-container: #1c211c;
+  --sp-container-high: #262b27;
+  --sp-text: #dfe4dc;
+  --sp-text-muted: #c1c9bf;
+  --sp-accent: #96d5a6;
+  --sp-on-accent: #00391c;
+  --sp-border: #414942;
   --sp-font: system-ui, sans-serif;
   --sp-blur-elements: 12px;
   --sp-blur-wallpaper: 0px;
