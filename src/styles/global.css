@@ -156,3 +156,12 @@ a {
 .config-warning-close:focus-visible {
   background: var(--sp-container-high);
 }
+
+.config-warning-file + .config-warning-file {
+  margin-top: 12px;
+}
+
+.config-warning h3 {
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+}

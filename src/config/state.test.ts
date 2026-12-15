@@ -1,6 +1,22 @@
 import { describe, expect, it } from "vitest";
 import type { FetchResult } from "./load.ts";
-import { initialState, settle, type ConfigState } from "./state.ts";
+import { parseConfigText } from "./parse.ts";
+import type { Config } from "./schema.ts";
+import {
+  initialState as initialStateOf,
+  settle as settleWith,
+  type FileState,
+} from "./state.ts";
+
+type ConfigState = FileState<Config>;
+
+function initialState(cachedText: string | undefined): ConfigState {
+  return initialStateOf(cachedText, parseConfigText);
+}
+
+function settle(current: ConfigState, fetched: FetchResult): ConfigState {
+  return settleWith(current, fetched, parseConfigText);
+}
 
 const valid = "title: Cached\n";
 const newer = "title: Newer\n";
@@ -15,7 +31,7 @@ function fetched(text: string): FetchResult {
 }
 
 function title(state: ConfigState): string | undefined {
-  return state.status === "ready" ? state.config.title : undefined;
+  return state.status === "ready" ? state.value.title : undefined;
 }
 
 describe("initialState", () => {

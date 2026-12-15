@@ -1,9 +1,16 @@
 import { isNode, LineCounter, parseDocument, type Document } from "yaml";
+import type { Config } from "./schema.ts";
 import {
   validateConfig,
   type LineLocator,
   type ValidationResult,
 } from "./validate.ts";
+
+/** Validates the data of a YAML file, locating fields with `locate`. */
+export type Validator<T> = (
+  data: unknown,
+  locate: LineLocator,
+) => ValidationResult<T>;
 
 /**
  * Returns a locator for the nodes of `document`. A path that does not exist,
@@ -22,7 +29,18 @@ function lineLocator(document: Document, lines: LineCounter): LineLocator {
 }
 
 /** Parses the text of config.yaml and validates it. */
-export function parseConfigText(text: string): ValidationResult {
+export function parseConfigText(text: string): ValidationResult<Config> {
+  return parseYaml(text, validateConfig);
+}
+
+/**
+ * Parses YAML text and validates it with `validate`. Syntax errors and
+ * validation errors both come with their line in the file.
+ */
+export function parseYaml<T>(
+  text: string,
+  validate: Validator<T>,
+): ValidationResult<T> {
   const lines = new LineCounter();
   const document = parseDocument(text, {
     prettyErrors: true,
@@ -40,5 +58,5 @@ export function parseConfigText(text: string): ValidationResult {
     };
   }
 
-  return validateConfig(document.toJS(), lineLocator(document, lines));
+  return validate(document.toJS(), lineLocator(document, lines));
 }

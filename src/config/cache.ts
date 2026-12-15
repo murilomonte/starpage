@@ -1,8 +1,10 @@
 /**
- * localStorage key of the last valid config.yaml. It includes the base path
- * because every page under `user.github.io` shares the same localStorage.
+ * localStorage key of the last valid version of a file. It includes the base
+ * path because every page under `user.github.io` shares the same localStorage.
  */
-export const CACHE_KEY = `starpage:config:${import.meta.env.BASE_URL}`;
+export function cacheKey(name: string): string {
+  return `starpage:${name}:${import.meta.env.BASE_URL}`;
+}
 
 type TextStorage = Pick<Storage, "getItem" | "setItem">;
 
@@ -15,24 +17,26 @@ function browserStorage(): TextStorage | undefined {
   }
 }
 
-/** Reads the text of the last valid config.yaml, if any. */
-export function readCachedConfig(
+/** Reads the text of the last valid version of a file, if any. */
+export function readCachedText(
+  name: string,
   storage = browserStorage(),
 ): string | undefined {
   try {
-    return storage?.getItem(CACHE_KEY) ?? undefined;
+    return storage?.getItem(cacheKey(name)) ?? undefined;
   } catch {
     return undefined;
   }
 }
 
-/** Saves the text of a valid config.yaml. Fails silently when storage is unavailable or full. */
-export function writeCachedConfig(
+/** Saves the text of a valid file. Fails silently when storage is unavailable or full. */
+export function writeCachedText(
+  name: string,
   text: string,
   storage = browserStorage(),
 ): void {
   try {
-    storage?.setItem(CACHE_KEY, text);
+    storage?.setItem(cacheKey(name), text);
   } catch {
     return;
   }

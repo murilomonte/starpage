@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CACHE_KEY, readCachedConfig, writeCachedConfig } from "./cache.ts";
+import { cacheKey, readCachedText, writeCachedText } from "./cache.ts";
 
 function memoryStorage() {
   const items = new Map<string, string>();
@@ -18,22 +18,26 @@ const failingStorage = {
   },
 };
 
-describe("config cache", () => {
+describe("file cache", () => {
   it("includes the base path in the key", () => {
-    expect(CACHE_KEY).toBe(`starpage:config:${import.meta.env.BASE_URL}`);
+    expect(cacheKey("config")).toBe(
+      `starpage:config:${import.meta.env.BASE_URL}`,
+    );
   });
 
-  it("saves and reads the config text", () => {
+  it("saves and reads the text of each file", () => {
     const storage = memoryStorage();
-    expect(readCachedConfig(storage)).toBeUndefined();
-    writeCachedConfig("title: Home\n", storage);
-    expect(readCachedConfig(storage)).toBe("title: Home\n");
+    expect(readCachedText("config", storage)).toBeUndefined();
+    writeCachedText("config", "title: Home\n", storage);
+    writeCachedText("colors", "light: {}\n", storage);
+    expect(readCachedText("config", storage)).toBe("title: Home\n");
+    expect(readCachedText("colors", storage)).toBe("light: {}\n");
   });
 
   it("ignores storage errors", () => {
     expect(() =>
-      writeCachedConfig("title: Home\n", failingStorage),
+      writeCachedText("config", "title: Home\n", failingStorage),
     ).not.toThrow();
-    expect(readCachedConfig(failingStorage)).toBeUndefined();
+    expect(readCachedText("config", failingStorage)).toBeUndefined();
   });
 });

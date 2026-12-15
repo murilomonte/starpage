@@ -6,8 +6,8 @@ describe("parseConfigText", () => {
     const result = parseConfigText("title: Home\nclock:\n  showDate: false\n");
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.config.title).toBe("Home");
-      expect(result.config.clock.showDate).toBe(false);
+      expect(result.value.title).toBe("Home");
+      expect(result.value.clock.showDate).toBe(false);
     }
   });
 

@@ -22,13 +22,15 @@ describe("resolveScheme", () => {
 describe("resolveScheme sources", () => {
   const wallpaperSource = "#e53935";
 
-  function themeWith(source: "default" | "wallpaper") {
+  function themeWith(source: "default" | "wallpaper" | "user") {
     return { ...theme, colors: { ...theme.colors, source } };
   }
 
   it("uses the wallpaper source color with source: wallpaper", () => {
     expect(
-      resolveScheme(themeWith("wallpaper"), "dark", wallpaperSource),
+      resolveScheme(themeWith("wallpaper"), "dark", {
+        wallpaper: wallpaperSource,
+      }),
     ).toEqual(materialScheme(wallpaperSource, "dark", theme.colors));
   });
 
@@ -38,9 +40,28 @@ describe("resolveScheme sources", () => {
     );
   });
 
+  it("uses the scheme from colors.yaml with source: user", () => {
+    const user = {
+      light: materialScheme("#1e88e5", "light", theme.colors),
+      dark: materialScheme("#1e88e5", "dark", theme.colors),
+    };
+    expect(resolveScheme(themeWith("user"), "light", { user })).toBe(
+      user.light,
+    );
+    expect(resolveScheme(themeWith("user"), "dark", { user })).toBe(user.dark);
+  });
+
+  it("falls back to the accent color without colors.yaml", () => {
+    expect(resolveScheme(themeWith("user"), "dark")).toEqual(
+      resolveScheme(themeWith("default"), "dark"),
+    );
+  });
+
   it("ignores the wallpaper with source: default", () => {
     expect(
-      resolveScheme(themeWith("default"), "dark", wallpaperSource),
+      resolveScheme(themeWith("default"), "dark", {
+        wallpaper: wallpaperSource,
+      }),
     ).toEqual(materialScheme(theme.colors.accent, "dark", theme.colors));
   });
 });

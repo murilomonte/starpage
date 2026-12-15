@@ -1,40 +1,45 @@
 import type { FetchResult } from "./load.ts";
-import { parseConfigText } from "./parse.ts";
-import type { Config } from "./schema.ts";
-import type { ConfigError } from "./validate.ts";
+import type { ConfigError, ValidationResult } from "./validate.ts";
 
-export type ConfigState =
+/** Parses and validates the text of a file. */
+export type Parser<T> = (text: string) => ValidationResult<T>;
+
+export type FileState<T> =
   | { status: "loading" }
   | {
       status: "ready";
-      config: Config;
+      value: T;
       text: string;
-      /** Problems of a newer config.yaml that was rejected in favor of this one. */
+      /** Problems of a newer version of the file that was rejected in favor of this one. */
       warnings?: ConfigError[];
     }
   | { status: "error"; errors: ConfigError[] };
 
 /**
- * State shown before config.yaml arrives: the cached config, validated again
+ * State shown before the file arrives: the cached version, validated again
  * because the schema may have changed since it was saved.
  */
-export function initialState(cachedText: string | undefined): ConfigState {
+export function initialState<T>(
+  cachedText: string | undefined,
+  parse: Parser<T>,
+): FileState<T> {
   if (cachedText === undefined) return { status: "loading" };
-  const result = parseConfigText(cachedText);
+  const result = parse(cachedText);
   return result.success
-    ? { status: "ready", config: result.config, text: cachedText }
+    ? { status: "ready", value: result.value, text: cachedText }
     : { status: "loading" };
 }
 
 /**
- * Applies the fetched config.yaml. A valid config replaces the current one.
- * An invalid one keeps a config already on screen and reports its errors as
+ * Applies the fetched file. A valid version replaces the current one.
+ * An invalid one keeps a version already on screen and reports its errors as
  * warnings; a failed request keeps it silently.
  */
-export function settle(
-  current: ConfigState,
+export function settle<T>(
+  current: FileState<T>,
   fetched: FetchResult,
-): ConfigState {
+  parse: Parser<T>,
+): FileState<T> {
   if (!fetched.ok) {
     return current.status === "ready"
       ? current
@@ -44,9 +49,9 @@ export function settle(
     return current;
   }
 
-  const result = parseConfigText(fetched.text);
+  const result = parse(fetched.text);
   if (result.success) {
-    return { status: "ready", config: result.config, text: fetched.text };
+    return { status: "ready", value: result.value, text: fetched.text };
   }
   return current.status === "ready"
     ? { ...current, warnings: result.errors }

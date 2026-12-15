@@ -14,7 +14,7 @@ function configOf(data: unknown) {
       `Expected a valid config: ${JSON.stringify(result.errors)}`,
     );
   }
-  return result.config;
+  return result.value;
 }
 
 describe("formatPath", () => {

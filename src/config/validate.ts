@@ -9,8 +9,8 @@ export interface ConfigError {
   message: string;
 }
 
-export type ValidationResult =
-  { success: true; config: Config } | { success: false; errors: ConfigError[] };
+export type ValidationResult<T> =
+  { success: true; value: T } | { success: false; errors: ConfigError[] };
 
 /** Formats a Zod issue path as `widgets[2].location.latitude`. */
 export function formatPath(path: readonly PropertyKey[]): string {
@@ -39,15 +39,24 @@ function toConfigErrors(
 }
 
 /**
- * Validates data already parsed from YAML. An empty file (`null`) is treated
- * as an empty config, so every default applies.
+ * Validates data already parsed from YAML with `schema`. An empty file
+ * (`null`) is treated as an empty object, so every default applies.
  */
+export function validateWith<T>(
+  schema: z.ZodType<T>,
+  data: unknown,
+  locate?: LineLocator,
+): ValidationResult<T> {
+  const result = schema.safeParse(data ?? {});
+  return result.success
+    ? { success: true, value: result.data }
+    : { success: false, errors: toConfigErrors(result.error, locate) };
+}
+
+/** Validates data already parsed from config.yaml. */
 export function validateConfig(
   data: unknown,
   locate?: LineLocator,
-): ValidationResult {
-  const result = configSchema.safeParse(data ?? {});
-  return result.success
-    ? { success: true, config: result.data }
-    : { success: false, errors: toConfigErrors(result.error, locate) };
+): ValidationResult<Config> {
+  return validateWith(configSchema, data, locate);
 }

@@ -60,7 +60,7 @@ const searchUrl = z
     message: "Must be an absolute http:// or https:// URL",
   });
 
-const hexColor = z.string().regex(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i, {
+export const hexColor = z.string().regex(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i, {
   message: 'Must be a hex color, like "#4a7c59"',
 });
 

@@ -1,0 +1,36 @@
+# Your own color scheme, used when config.yaml has:
+#
+#   theme:
+#     colors:
+#       source: user
+#
+# Every color is required, for both light and dark mode. Colors are hex
+# values, like "#4a7c59" or "#fff".
+
+light:
+  # Page background, behind the wallpaper.
+  background: "#f8faf5"
+  # Background of widgets and dialogs.
+  container: "#ffffff"
+  # Items inside widgets and dialogs, like fields and selected tabs.
+  containerHigh: "#eef2ea"
+  # Main text.
+  text: "#1a1c19"
+  # Secondary text, like the date and placeholders.
+  textMuted: "#5c6359"
+  # Buttons, toggles and selections.
+  accent: "#4a7c59"
+  # Text and icons on top of the accent color.
+  onAccent: "#ffffff"
+  # Borders and dividers.
+  border: "#c2c8bd"
+
+dark:
+  background: "#101410"
+  container: "#1c201b"
+  containerHigh: "#272b26"
+  text: "#e1e4dc"
+  textMuted: "#c2c8bd"
+  accent: "#a3d4ae"
+  onAccent: "#0b3818"
+  border: "#424940"
