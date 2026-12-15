@@ -4,7 +4,7 @@ A personal, configurable start page. Everything — layout, theme, wallpaper, sh
 
 Starpage is fully static: it is built with Vite and React and can be hosted anywhere that serves files, such as GitHub Pages.
 
-> **Status:** early development. The clock, search and shortcuts widgets work; the deploy workflow, colors generated from the wallpaper, wallpaper rotation, a settings screen and more widgets are on the way.
+> **Status:** early development. The clock, search and shortcuts widgets and the GitHub Pages deploy work; colors generated from the wallpaper, wallpaper rotation, a settings screen and more widgets are on the way.
 
 ## Features
 
@@ -86,13 +86,33 @@ theme:
 
 Starpage ships with [Lucide](https://lucide.dev) icons. To use your own, set `theme.icons: user` and add SVG files with the same name to `public/icons/` (for example, `public/icons/search.svg`). Icons missing from that folder keep the built-in version. Icons are drawn in the current text color, so any SVG works regardless of its own colors.
 
+## Deploying to GitHub Pages
+
+The repository includes a workflow that tests, builds and publishes the page on every push to `main`. To turn it on in your copy:
+
+1. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Open the **Actions** tab, select **Deploy to GitHub Pages** and click **Run workflow** (or push any commit).
+
+The page is published at `https://<user>.github.io/<repository>/`. The base path is detected automatically, so the same workflow also works for a `<user>.github.io` repository and for a custom domain, with no changes to the code.
+
+From then on, editing `public/config.yaml` and pushing is all it takes to update the page.
+
+### When the config has errors
+
+- **On GitHub:** the build validates `public/config.yaml` and stops if it has errors, so the published page keeps the last working version. The failed run in the **Actions** tab marks each error on its line of the file.
+- **In the browser:** the page remembers the last valid config and shows it right away on the next visit. If a newer config turns out to be invalid (for example, while running `npm run dev`), the page keeps working with the previous one and shows a notice listing the errors. Without a previous config, the errors take up the whole page.
+
+### Sharing your copy as a template
+
+To let others start from your copy with **Use this template**, open **Settings → General** and check **Template repository**. `public/config.yaml` is meant to be an example: whoever uses the template edits it to make the page theirs.
+
 ## Building
 
 ```sh
 npm run build
 ```
 
-The build validates `public/config.yaml` first and stops if it has errors. The site is written to `dist/`. If it will be served from a subpath, such as `https://user.github.io/starpage/`, set the base path when building:
+The build validates `public/config.yaml` first and stops if it has errors. The site is written to `dist/`. To host it somewhere other than GitHub Pages, upload that folder. If it will be served from a subpath, such as `https://user.github.io/starpage/`, set the base path when building:
 
 ```sh
 STARPAGE_BASE=/starpage/ npm run build
