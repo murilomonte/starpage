@@ -244,6 +244,23 @@ const searchSchema = z
     }
   });
 
+const weatherLocationSchema = z.strictObject({
+  /** Name shown in the widget, e.g. "Lisbon, Portugal". */
+  name: z.string().min(1),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+});
+
+const weatherSchema = z.strictObject({
+  /**
+   * Location used when the browser does not provide one. Use the center of
+   * a city, never a personal address: config.yaml is public.
+   */
+  fallback: weatherLocationSchema.optional(),
+  /** `metric` shows °C; `imperial` shows °F. */
+  units: z.enum(["metric", "imperial"]).default("metric"),
+});
+
 const shortcutSchema = z.strictObject({
   name: z.string().min(1),
   url: httpUrl,
@@ -259,6 +276,7 @@ export const configSchema = z.strictObject({
   theme: themeSchema.prefault({}),
   clock: clockSchema.prefault({}),
   search: searchSchema.prefault({}),
+  weather: weatherSchema.prefault({}),
   shortcuts: z.array(shortcutSchema).default([]),
 });
 

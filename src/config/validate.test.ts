@@ -60,6 +60,7 @@ describe("defaults", () => {
       "ddg",
       "g",
     ]);
+    expect(config.weather).toEqual({ units: "metric" });
     expect(config.shortcuts).toEqual([]);
   });
 
@@ -168,6 +169,25 @@ describe("errors", () => {
     expect(
       errorsOf({ layout: { desktop: { "top-left": ["weather"] } } })[0]?.path,
     ).toBe("layout.desktop.top-left[0]");
+  });
+
+  it("rejects weather coordinates out of range", () => {
+    const errors = errorsOf({
+      weather: {
+        fallback: { name: "Nowhere", latitude: 91, longitude: -181 },
+      },
+    });
+    expect(errors.map((error) => error.path)).toEqual([
+      "weather.fallback.latitude",
+      "weather.fallback.longitude",
+    ]);
+  });
+
+  it("requires a name for the weather fallback", () => {
+    expect(
+      errorsOf({ weather: { fallback: { latitude: 0, longitude: 0 } } })[0]
+        ?.path,
+    ).toBe("weather.fallback.name");
   });
 
   it("rejects a widget placed in more than one position", () => {
