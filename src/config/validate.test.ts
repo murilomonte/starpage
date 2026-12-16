@@ -167,7 +167,7 @@ describe("errors", () => {
       errorsOf({ layout: { desktop: { "top-middle": ["clock"] } } })[0]?.path,
     ).toBe("layout.desktop");
     expect(
-      errorsOf({ layout: { desktop: { "top-left": ["weather"] } } })[0]?.path,
+      errorsOf({ layout: { desktop: { "top-left": ["calendar"] } } })[0]?.path,
     ).toBe("layout.desktop.top-left[0]");
   });
 

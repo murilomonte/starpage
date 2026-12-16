@@ -17,7 +17,7 @@ export const SLOTS = [
 export type Slot = (typeof SLOTS)[number];
 
 /** Widgets that can be placed in the layout. */
-export const WIDGETS = ["clock", "search", "shortcuts"] as const;
+export const WIDGETS = ["clock", "search", "shortcuts", "weather"] as const;
 
 export type WidgetName = (typeof WIDGETS)[number];
 

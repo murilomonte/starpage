@@ -9,7 +9,7 @@ title: Starpage
 # Language and region for dates and numbers. Leave it out to use the browser's.
 # locale: en-US
 
-# Where each widget goes. Available widgets: clock, search, shortcuts.
+# Where each widget goes. Available widgets: clock, search, shortcuts, weather.
 layout:
   # On larger screens, the page is a 3x3 grid:
   #
@@ -20,13 +20,14 @@ layout:
   # Widgets in the same position are stacked in the order listed.
   # Each widget can be placed in only one position.
   desktop:
+    top-right: [weather]
     bottom-left: [clock, search]
     middle-right: [shortcuts]
 
   # On small screens, the widgets are shown in a single column. This sets
   # their order; widgets left out follow in reading order of the desktop
   # layout. Leave it out to use the reading order for every widget.
-  mobile: [clock, search, shortcuts]
+  mobile: [clock, search, weather, shortcuts]
 
 theme:
   wallpaper:
@@ -94,6 +95,18 @@ search:
     - key: w
       name: Wikipedia
       url: https://en.wikipedia.org/w/index.php?search={query}
+
+weather:
+  # The widget can use your browser location (with the "Use my location"
+  # button), which stays in your browser and never goes into this file.
+  # Without it, the weather is shown for this place. Use the center of a
+  # city, never your address: this file is public.
+  # fallback:
+  #   name: Lisbon, Portugal
+  #   latitude: 38.72
+  #   longitude: -9.14
+  # metric shows °C; imperial shows °F.
+  units: metric
 
 # Only http:// and https:// links are allowed.
 # enabled: false hides a shortcut without deleting it.
