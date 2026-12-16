@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { cacheKey, readCachedText, writeCachedText } from "./cache.ts";
+import {
+  cacheKey,
+  readCachedText,
+  removeCachedText,
+  writeCachedText,
+} from "./cache.ts";
 
 function memoryStorage() {
   const items = new Map<string, string>();
   return {
     getItem: (key: string) => items.get(key) ?? null,
     setItem: (key: string, value: string) => void items.set(key, value),
+    removeItem: (key: string) => void items.delete(key),
   };
 }
 
@@ -15,6 +21,9 @@ const failingStorage = {
   },
   setItem(): void {
     throw new Error("quota exceeded");
+  },
+  removeItem(): void {
+    throw new Error("blocked");
   },
 };
 
@@ -39,5 +48,16 @@ describe("file cache", () => {
       writeCachedText("config", "title: Home\n", failingStorage),
     ).not.toThrow();
     expect(readCachedText("config", failingStorage)).toBeUndefined();
+  });
+
+  it("removes a saved file", () => {
+    const storage = memoryStorage();
+    writeCachedText("config", "title: Home", storage);
+    removeCachedText("config", storage);
+    expect(readCachedText("config", storage)).toBeUndefined();
+  });
+
+  it("ignores errors when removing", () => {
+    expect(() => removeCachedText("config", failingStorage)).not.toThrow();
   });
 });

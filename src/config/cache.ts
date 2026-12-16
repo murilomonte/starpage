@@ -9,7 +9,7 @@ export function cacheKey(name: string): string {
 type TextStorage = Pick<Storage, "getItem" | "setItem">;
 
 /** localStorage, or nothing when the browser blocks it. */
-function browserStorage(): TextStorage | undefined {
+function browserStorage(): Storage | undefined {
   try {
     return globalThis.localStorage;
   } catch {
@@ -20,7 +20,7 @@ function browserStorage(): TextStorage | undefined {
 /** Reads the text of the last valid version of a file, if any. */
 export function readCachedText(
   name: string,
-  storage = browserStorage(),
+  storage: TextStorage | undefined = browserStorage(),
 ): string | undefined {
   try {
     return storage?.getItem(cacheKey(name)) ?? undefined;
@@ -33,10 +33,22 @@ export function readCachedText(
 export function writeCachedText(
   name: string,
   text: string,
-  storage = browserStorage(),
+  storage: TextStorage | undefined = browserStorage(),
 ): void {
   try {
     storage?.setItem(cacheKey(name), text);
+  } catch {
+    return;
+  }
+}
+
+/** Removes a saved file. Fails silently when storage is unavailable. */
+export function removeCachedText(
+  name: string,
+  storage: Pick<Storage, "removeItem"> | undefined = browserStorage(),
+): void {
+  try {
+    storage?.removeItem(cacheKey(name));
   } catch {
     return;
   }
