@@ -76,6 +76,7 @@ a {
 
 .surface {
   background: color-mix(in srgb, var(--sp-container) 72%, transparent);
+  border: 1px solid var(--sp-border);
   border-radius: var(--sp-radius);
   backdrop-filter: blur(var(--sp-blur-elements));
   -webkit-backdrop-filter: blur(var(--sp-blur-elements));
@@ -120,7 +121,6 @@ a {
   max-height: 50dvh;
   overflow-y: auto;
   padding: 16px 20px;
-  border: 1px solid var(--sp-border);
   font-size: 0.875rem;
   transform: translateX(-50%);
 }
