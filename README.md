@@ -4,14 +4,15 @@ A personal, configurable start page. Everything — layout, theme, wallpaper, sh
 
 Starpage is fully static: it is built with Vite and React and can be hosted anywhere that serves files, such as GitHub Pages.
 
-> **Status:** early development. The clock, search and shortcuts widgets and the GitHub Pages deploy work; colors generated from the wallpaper, wallpaper rotation, a settings screen and more widgets are on the way.
+> **Status:** early development. The clock, search and shortcuts widgets, the GitHub Pages deploy and the theme (including colors generated from the wallpaper) work; wallpaper rotation, a settings screen and more widgets are on the way.
 
 ## Features
 
 - **One config file.** `public/config.yaml` controls the whole page and is validated on load: mistakes show up on screen with the exact field, like `shortcuts[2].url`.
 - **Free layout.** Place each widget in any of the 9 positions of a 3×3 grid, and pick a separate order for phones.
 - **Search with `@`.** Type `@` to pick a search engine, or `@key terms` to search with it right away.
-- **Your look.** Wallpaper with optional blur, frosted glass widgets, light and dark mode, accent color, font and icons.
+- **Colors from your wallpaper.** A Material You color scheme generated from the wallpaper or an accent color, or one you write yourself, in light and dark mode.
+- **Your look.** Wallpaper with optional blur, frosted glass widgets, font and icons.
 
 ## Getting started
 
@@ -70,16 +71,79 @@ search:
 
 ### Wallpaper
 
-Put your images in `public/wallpapers/` and select one by file name:
+Put your images in `public/wallpapers/` and select one by file name. JPEG, PNG, WebP and AVIF files are supported (`.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`).
 
 ```yaml
 theme:
   wallpaper:
     selected: beach.jpg
+```
+
+Use `selected: null` for no wallpaper. `npm run validate` warns when the selected file is not in the folder.
+
+### Colors
+
+`theme.colors.source` sets where the colors come from:
+
+| Source      | Colors                                                             |
+| ----------- | ------------------------------------------------------------------ |
+| `default`   | Generated from `theme.colors.accent`                               |
+| `wallpaper` | Generated from the main color of the selected wallpaper            |
+| `user`      | Your own color scheme, written in `public/colors.yaml` (see below) |
+
+```yaml
+theme:
+  mode: auto # auto, light or dark
+  colors:
+    source: wallpaper
+    accent: "#485898"
+    variant: tonal-spot
+    contrast: 0
+```
+
+`default` and `wallpaper` use [Material You](https://m3.material.io/styles/color/overview) to build a full scheme for light and dark mode from a single color:
+
+- `variant` sets the style of the scheme: `tonal-spot` (the default), `vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`.
+- `contrast` goes from `-1` (less contrast) to `1` (more contrast); `0` is the standard.
+
+The main color of each wallpaper is computed when the site is built, so the page shows the right colors from the first visit. With `source: wallpaper` and no wallpaper selected, the colors come from `accent`, as with `default`.
+
+`mode: auto` follows the light or dark setting of the system. The page remembers the last theme and applies it before anything else loads, so it opens without a flash of the wrong colors.
+
+#### Your own colors
+
+With `source: user`, the colors come from `public/colors.yaml`. It needs every color for both light and dark mode, as hex values:
+
+```yaml
+light:
+  background: "#f8faf5" # page background, behind the wallpaper
+  container: "#ffffff" # widgets and dialogs
+  containerHigh: "#eef2ea" # fields and selected items inside widgets
+  text: "#1a1c19" # main text
+  textMuted: "#5c6359" # secondary text, like the date and placeholders
+  accent: "#4a7c59" # buttons, toggles and selections
+  onAccent: "#ffffff" # text and icons on top of the accent color
+  border: "#c2c8bd" # borders and dividers
+
+dark:
+  # the same colors for dark mode
+```
+
+`colors.yaml` is validated just like `config.yaml`, with the same error messages on screen and in the build. The example file in the repository is a good starting point.
+
+### Blur
+
+Both blurs take an intensity in pixels, from 0 to 64:
+
+```yaml
+theme:
   blur:
-    wallpaper:
+    elements: # frosted glass behind widgets
       enabled: true
-      intensity: 8
+      intensity: 12
+    wallpaper: # blur on the wallpaper itself
+      enabled: true
+      intensity: 20
 ```
 
 ### Icons
@@ -99,7 +163,7 @@ From then on, editing `public/config.yaml` and pushing is all it takes to update
 
 ### When the config has errors
 
-- **On GitHub:** the build validates `public/config.yaml` and stops if it has errors, so the published page keeps the last working version. The failed run in the **Actions** tab marks each error on its line of the file.
+- **On GitHub:** the build validates `public/config.yaml` (and `public/colors.yaml`) and stops if it has errors, so the published page keeps the last working version. The failed run in the **Actions** tab marks each error on its line of the file.
 - **In the browser:** the page remembers the last valid config and shows it right away on the next visit. If a newer config turns out to be invalid (for example, while running `npm run dev`), the page keeps working with the previous one and shows a notice listing the errors. Without a previous config, the errors take up the whole page.
 
 ### Sharing your copy as a template
@@ -112,7 +176,7 @@ To let others start from your copy with **Use this template**, open **Settings �
 npm run build
 ```
 
-The build validates `public/config.yaml` first and stops if it has errors. The site is written to `dist/`. To host it somewhere other than GitHub Pages, upload that folder. If it will be served from a subpath, such as `https://user.github.io/starpage/`, set the base path when building:
+The build validates `public/config.yaml` and `public/colors.yaml` first and stops if they have errors. The site is written to `dist/`. To host it somewhere other than GitHub Pages, upload that folder. If it will be served from a subpath, such as `https://user.github.io/starpage/`, set the base path when building:
 
 ```sh
 STARPAGE_BASE=/starpage/ npm run build
@@ -125,7 +189,7 @@ STARPAGE_BASE=/starpage/ npm run build
 | `npm run dev`          | Start the development server                                    |
 | `npm run build`        | Validate the config, type-check and build the site into `dist/` |
 | `npm run preview`      | Serve the built site locally                                    |
-| `npm run validate`     | Check `public/config.yaml` for errors                           |
+| `npm run validate`     | Check `public/config.yaml` and `public/colors.yaml` for errors  |
 | `npm test`             | Run the tests                                                   |
 | `npm run typecheck`    | Type-check the project                                          |
 | `npm run format`       | Format the code with Prettier                                   |
