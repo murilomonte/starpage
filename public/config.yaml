@@ -104,10 +104,10 @@ weather:
   # button), which stays in your browser and never goes into this file.
   # Without it, the weather is shown for this place. Use the center of a
   # city, never your address: this file is public.
-  # fallback:
-  #   name: Lisbon, Portugal
-  #   latitude: 38.72
-  #   longitude: -9.14
+  fallback:
+    name: Teresina
+    latitude: -5.08921
+    longitude: -42.8016
   # metric shows °C; imperial shows °F.
   units: metric
 

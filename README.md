@@ -4,13 +4,14 @@ A personal, configurable start page. Everything — layout, theme, wallpaper, sh
 
 Starpage is fully static: it is built with Vite and React and can be hosted anywhere that serves files, such as GitHub Pages.
 
-> **Status:** early development. The clock, search and shortcuts widgets, the GitHub Pages deploy and the theme (including colors generated from the wallpaper) work; wallpaper rotation, a settings screen and more widgets are on the way.
+> **Status:** early development. The clock, search, shortcuts, weather and tasks widgets, the GitHub Pages deploy and the theme (including colors generated from the wallpaper) work; wallpaper rotation, a settings screen and more widgets are on the way.
 
 ## Features
 
 - **One config file.** `public/config.yaml` controls the whole page and is validated on load: mistakes show up on screen with the exact field, like `shortcuts[2].url`.
 - **Free layout.** Place each widget in any of the 9 positions of a 3×3 grid, and pick a separate order for phones.
 - **Search with `@`.** Type `@` to pick a search engine, or `@key terms` to search with it right away.
+- **Weather and tasks.** Current weather for your location or a city of your choice, and a to-do list saved in your browser.
 - **Colors from your wallpaper.** A Material You color scheme generated from the wallpaper or an accent color, or one you write yourself, in light and dark mode.
 - **Your look.** Wallpaper with optional blur, frosted glass widgets, font and icons.
 
@@ -57,6 +58,8 @@ On small screens the widgets become a single column. `layout.mobile` sets their 
 | `clock`     | Large time and date in your language                         | `clock.format`, `clock.showDate`                         |
 | `search`    | Search bar; `@` picks one of your search engines             | `search.default`, `search.engines`, `search.placeholder` |
 | `shortcuts` | Bar of links, vertical on the sides and horizontal elsewhere | `shortcuts` (name, url, enabled)                         |
+| `weather`   | Current temperature and conditions, day or night             | `weather.fallback`, `weather.units`                      |
+| `tasks`     | To-do list saved only in your browser                        | None                                                     |
 
 Search engines use `{query}` where the search terms go:
 
@@ -68,6 +71,34 @@ search:
       name: DuckDuckGo
       url: https://duckduckgo.com/?q={query}
 ```
+
+### Weather
+
+The weather comes from [Open-Meteo](https://open-meteo.com) and is updated every 30 minutes. If an update fails, the widget keeps showing the last weather along with when it was fetched.
+
+The widget shows the weather for:
+
+1. **Your browser location**, after you click **Use my location**. Once you have allowed it, the page uses it on every visit without asking again. Its city name comes from [BigDataCloud](https://www.bigdatacloud.com), in the language of `locale`, and a pin next to the name shows that the location is automatic.
+2. **`weather.fallback`**, a place set in the config, when there is no browser location.
+
+```yaml
+weather:
+  fallback:
+    name: Lisbon, Portugal
+    latitude: 38.72
+    longitude: -9.14
+  units: metric # metric (°C) or imperial (°F)
+```
+
+Use the center of a city for `fallback`, never your address: the config file is public. The fallback is commented out in the example config, so a copy made from the template does not show someone else's city.
+
+**Privacy:** the browser location is saved only in your browser and never goes into `config.yaml`. Coordinates are rounded to about 1 km before they are sent to Open-Meteo for the weather, and to BigDataCloud for the city name.
+
+### Tasks
+
+The `tasks` widget is a simple to-do list: click **+** to add a task (Enter adds it, Escape closes the field), click a task to mark it as done, and use the × that appears on hover to remove it.
+
+Tasks are saved only in the browser where you added them. They are not in `config.yaml`, are not shared between browsers or devices, and are lost if you clear the site's data.
 
 ### Wallpaper
 
@@ -181,6 +212,8 @@ The build validates `public/config.yaml` and `public/colors.yaml` first and stop
 ```sh
 STARPAGE_BASE=/starpage/ npm run build
 ```
+
+The built page has a Content Security Policy that allows requests only to the site itself, Open-Meteo and BigDataCloud. If you add a feature that loads anything from another domain, add that domain to `plugins/csp.ts`.
 
 ## Scripts
 
