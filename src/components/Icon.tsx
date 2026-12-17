@@ -7,7 +7,8 @@ import type { WeatherIcon } from "../widgets/weather/conditions.ts";
  * Icons available to the app. Defaults live in src/assets/icons/; with the
  * `user` icon theme, a file with the same name in public/icons/ is used instead.
  */
-export type IconName = "search" | "x" | "map-pin" | WeatherIcon;
+export type IconName =
+  "search" | "x" | "plus" | "map-pin" | "clipboard-list" | WeatherIcon;
 
 export type IconTheme = Config["theme"]["icons"];
 

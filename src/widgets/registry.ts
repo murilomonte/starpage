@@ -2,6 +2,7 @@ import type { WidgetName } from "../config/schema.ts";
 import { Clock } from "./clock/Clock.tsx";
 import { Search } from "./search/Search.tsx";
 import { Shortcuts } from "./shortcuts/Shortcuts.tsx";
+import { Tasks } from "./tasks/Tasks.tsx";
 import type { WidgetComponent } from "./types.ts";
 import { Weather } from "./weather/Weather.tsx";
 
@@ -14,4 +15,5 @@ export const WIDGET_REGISTRY: Record<WidgetName, WidgetComponent> = {
   search: Search,
   shortcuts: Shortcuts,
   weather: Weather,
+  tasks: Tasks,
 };

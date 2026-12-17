@@ -9,7 +9,9 @@ title: Starpage
 # Language and region for dates and numbers. Leave it out to use the browser's.
 # locale: en-US
 
-# Where each widget goes. Available widgets: clock, search, shortcuts, weather.
+# Where each widget goes. Available widgets: clock, search, shortcuts,
+# weather, tasks.
+# Tasks are saved only in this browser, never in this file.
 layout:
   # On larger screens, the page is a 3x3 grid:
   #
@@ -20,6 +22,7 @@ layout:
   # Widgets in the same position are stacked in the order listed.
   # Each widget can be placed in only one position.
   desktop:
+    top-left: [tasks]
     top-right: [weather]
     bottom-left: [clock, search]
     middle-right: [shortcuts]
@@ -27,7 +30,7 @@ layout:
   # On small screens, the widgets are shown in a single column. This sets
   # their order; widgets left out follow in reading order of the desktop
   # layout. Leave it out to use the reading order for every widget.
-  mobile: [clock, search, weather, shortcuts]
+  mobile: [clock, search, weather, tasks, shortcuts]
 
 theme:
   wallpaper:
