@@ -23,6 +23,7 @@ const LOCATION_PROBLEMS: Partial<Record<LocationStatus, string>> = {
 export function Weather({ config }: WidgetProps) {
   const { location, status, request } = useWeatherLocation(
     config.weather.fallback,
+    config.locale,
   );
 
   return location ? (
@@ -40,6 +41,8 @@ export function Weather({ config }: WidgetProps) {
 
 interface CardProps {
   title: string;
+  /** Whether the title is the place found for the browser location. */
+  located?: boolean;
   subtitle: string;
   action?: ReactNode;
   children: ReactNode;
@@ -47,12 +50,31 @@ interface CardProps {
 }
 
 /** The card layout: place and subtitle on top, content below. */
-function WeatherCard({ title, subtitle, action, children, note }: CardProps) {
+function WeatherCard({
+  title,
+  located = false,
+  subtitle,
+  action,
+  children,
+  note,
+}: CardProps) {
   return (
     <section className="weather surface" aria-label="Weather">
       <header className="weather-header">
         <div className="weather-heading">
-          <h2 className="weather-place">{title}</h2>
+          <h2 className="weather-place">
+            {located && (
+              <span
+                className="weather-located"
+                role="img"
+                aria-label="Your location:"
+                title="Your location"
+              >
+                <Icon name="map-pin" size={14} />
+              </span>
+            )}
+            <span className="weather-place-name">{title}</span>
+          </h2>
           <p className="weather-subtitle">{subtitle}</p>
         </div>
         {action}
@@ -139,6 +161,7 @@ function WeatherReport({
   return (
     <WeatherCard
       title={location.name ?? "Current location"}
+      located={!fromFallback}
       subtitle={subtitle}
       action={locate}
       note={fromFallback ? LOCATION_PROBLEMS[locationStatus] : undefined}

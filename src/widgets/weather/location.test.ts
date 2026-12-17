@@ -9,6 +9,7 @@ import {
   requestBrowserLocation,
   resolveLocation,
   saveBrowserLocation,
+  savePlaceName,
 } from "./location.ts";
 
 const fallback = {
@@ -63,6 +64,32 @@ describe("browser location storage", () => {
     expect(readBrowserLocation(storage)).toEqual(lisbon);
   });
 
+  it("saves and reads the place name", () => {
+    const storage = memoryStorage();
+    savePlaceName(lisbon, "Lisboa", "pt", storage);
+    expect(readBrowserLocation(storage)).toEqual({
+      ...lisbon,
+      name: "Lisboa",
+      language: "pt",
+    });
+  });
+
+  it("keeps the place name while the rounded location is the same", () => {
+    const storage = memoryStorage();
+    savePlaceName(lisbon, "Lisboa", "pt", storage);
+    expect(
+      saveBrowserLocation({ latitude: 38.7213, longitude: -9.1401 }, storage),
+    ).toMatchObject({ name: "Lisboa", language: "pt" });
+  });
+
+  it("drops the place name when the location changes", () => {
+    const storage = memoryStorage();
+    savePlaceName(lisbon, "Lisboa", "pt", storage);
+    const porto = { latitude: 41.15, longitude: -8.61 };
+    expect(saveBrowserLocation(porto, storage)).toEqual(porto);
+    expect(readBrowserLocation(storage)).toEqual(porto);
+  });
+
   it("forgets the saved location", () => {
     const storage = memoryStorage();
     saveBrowserLocation(lisbon, storage);
@@ -84,6 +111,15 @@ describe("resolveLocation", () => {
   it("prefers the browser location", () => {
     expect(resolveLocation(lisbon, fallback)).toEqual({
       ...lisbon,
+      source: "browser",
+    });
+  });
+
+  it("uses the place name of the browser location", () => {
+    const named = { ...lisbon, name: "Lisboa", language: "pt" };
+    expect(resolveLocation(named, fallback)).toEqual({
+      ...lisbon,
+      name: "Lisboa",
       source: "browser",
     });
   });
